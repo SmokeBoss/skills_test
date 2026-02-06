@@ -1,68 +1,65 @@
-@keyframes aurora {
-  0% {
-    background-position: 50% 50%, 50% 50%;
-  }
-
-  50% {
-    background-position: 350% 50%, 350% 50%;
-  }
-
-  100% {
-    background-position: 50% 50%, 50% 50%;
-  }
-}
-
 :root {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
-  --color-bg-1: #0f2027;
-  --color-bg-2: #203a43;
-  --color-bg-3: #2c5364;
-  --color-accent: #00d2ff;
-  --glass-bg: rgba(255, 255, 255, 0.1);
-  --glass-border: rgba(255, 255, 255, 0.2);
-  --glass-highlight: rgba(255, 255, 255, 0.05);
-  --text-main: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.7);
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --text-primary: #111111;
+  --text-secondary: #666666;
+  --accent-gradient: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 99%, #FECFEF 100%);
+  /* Or a more "tech" modern one: */
+  --modern-gradient: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);
+
+  --shadow-soft: 0 20px 60px -10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 30px 80px -15px rgba(0, 0, 0, 0.1);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  color: var(--text-main);
-  background: radial-gradient(circle at 50% 50%, #4facfe 0%, #00f2fe 100%),
-    radial-gradient(circle at 0% 0%, #43e97b 0%, #38f9d7 100%);
-  background-size: 200% 200%;
-  /* More complex aurora-like dark gradient */
-  background:
-    radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
-    radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
-    radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
-  background-color: #1a1a2e;
-  /* Fallback/base */
-
-  /* Applying the animated gradient overlay */
-  position: relative;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
   overflow: hidden;
+  position: relative;
+}
+
+/* Subtle moving mesh background */
+body::before,
+body::after {
+  content: '';
+  position: absolute;
+  width: 140vw;
+  height: 140vw;
+  filter: blur(100px);
+  z-index: -1;
+  opacity: 0.6;
+  animation: moveBlob 20s infinite alternate ease-in-out;
 }
 
 body::before {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(79, 172, 254, 0.4), transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(0, 242, 254, 0.3), transparent 40%),
-    radial-gradient(circle at 20% 80%, rgba(67, 233, 123, 0.3), transparent 40%);
-  background-size: 100% 100%;
-  animation: aurora 20s ease infinite;
-  z-index: -1;
-  filter: blur(60px);
+  background: #ffecd2;
+  top: -40%;
+  left: -20%;
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+}
+
+body::after {
+  background: #fcb69f;
+  bottom: -40%;
+  right: -20%;
+  border-radius: 60% 40% 30% 70% / 50% 40% 50% 60%;
+  animation-duration: 25s;
+}
+
+@keyframes moveBlob {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(100px, 50px) rotate(20deg);
+  }
 }
 
 .app-container {

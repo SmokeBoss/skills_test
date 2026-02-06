@@ -90,7 +90,7 @@ const SunscreenCheck = () => {
             case 'question':
                 return (
                     <div className="status-question">
-                        <h2>Should I apply sunscreen?</h2>
+                        <h2>Should I use sunscreen?</h2>
                     </div>
                 );
             case 'analyzing':

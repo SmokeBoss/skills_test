@@ -1,44 +1,15 @@
-/* Glass Card Animation */
-@keyframes float {
-    0% {
-        transform: translateY(0px);
-    }
-
-    50% {
-        transform: translateY(-10px);
-    }
-
-    100% {
-        transform: translateY(0px);
-    }
-}
-
-@keyframes fadeIn {
+/* Modern Typography-Only Animations */
+@keyframes modernFadeIn {
     from {
         opacity: 0;
         transform: translateY(20px);
+        filter: blur(10px);
     }
 
     to {
         opacity: 1;
         transform: translateY(0);
-    }
-}
-
-@keyframes pulse {
-    0% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
-    }
-
-    70% {
-        transform: scale(1.05);
-        box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
-    }
-
-    100% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+        filter: blur(0);
     }
 }
 
@@ -47,142 +18,133 @@
     justify-content: center;
     align-items: center;
     width: 100%;
+    height: 100vh;
+    /* Ensure full height centering */
 }
 
-/* Glass Card */
+/* Base Style - No Cards, Just Text */
 .status-result,
 .status-loading,
 .status-error,
 .status-question {
-    background: var(--glass-bg);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-    border-radius: 24px;
-    padding: 4rem 3rem;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    padding: 0;
     text-align: center;
-    min-width: 320px;
-    max-width: 90%;
-    animation: fadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards, float 6s ease-in-out infinite;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.5s ease;
+    width: 100%;
+    max-width: 800px;
+    /* Constrain width for readability */
+    animation: modernFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .status-question {
     cursor: pointer;
+    transition: transform 0.3s ease;
 }
 
 .status-question:hover {
     transform: scale(1.02);
-    background: rgba(255, 255, 255, 0.15);
+    /* Subtle scale instead of lift */
+    background: transparent;
+    /* Ensure no background appears */
+    box-shadow: none;
 }
 
 .status-question h2 {
-    font-size: 2.5rem;
+    font-size: 3.5rem;
+    /* Larger for impact */
     font-weight: 700;
-    margin-bottom: 1rem;
-    line-height: 1.2;
+    letter-spacing: -0.04em;
+    margin: 0;
+    color: var(--text-primary);
+    line-height: 1.1;
 }
 
-.tap-hint {
-    font-size: 0.9rem;
-    opacity: 0.7;
-    animation: pulse 2s infinite;
+/* Typography Updates */
+.recommendation-text {
+    font-size: 15rem;
+    /* Even bigger */
+    font-weight: 800;
+    margin: 0;
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    /* Deep, rich gradient for the text itself */
+    background: linear-gradient(135deg, #1a1a1a 0%, #434343 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* Add padding to prevent glyph clipping */
+    padding: 0 2rem;
+    width: auto;
+    max-width: 100%;
 }
 
+.recommendation-subtext {
+    font-size: 1.75rem;
+    margin-top: 1.5rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+.location-info {
+    margin-top: 4rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    position: relative;
+}
+
+/* Decorate location with efficient line */
+.location-info::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: currentColor;
+    margin: 0 auto 1rem auto;
+    opacity: 0.3;
+}
+
+
+/* Buttons - Minimalist Text or Outline */
 .retry-btn,
 .reset-btn {
-    margin-top: 2rem;
-    background: rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    color: white;
-    padding: 0.8rem 2rem;
-    border-radius: 50px;
+    margin-top: 3rem;
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    padding: 1rem 3rem;
+    border-radius: 100px;
     font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 .retry-btn:hover,
 .reset-btn:hover {
-    background: rgba(255, 255, 255, 0.3);
-    transform: translateY(-2px);
+    border-color: #000;
+    background: #000;
+    color: #fff;
 }
 
-/* Shine effect on card */
-.status-result::after,
-.status-loading::after,
-.status-error::after,
-.status-question::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(to right,
-            rgba(255, 255, 255, 0) 0%,
-            rgba(255, 255, 255, 0.1) 50%,
-            rgba(255, 255, 255, 0) 100%);
-    transform: skewX(-25deg);
-    animation: shine 6s infinite;
-}
-
-@keyframes shine {
-    0% {
-        left: -100%;
-    }
-
-    20% {
-        left: 200%;
-    }
-
-    100% {
-        left: 200%;
-    }
-}
-
-.recommendation-text {
-    font-size: 8rem;
-    font-weight: 800;
-    margin: 0;
-    line-height: 1;
-    background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.7) 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-    letter-spacing: -4px;
-}
-
-.recommendation-subtext {
-    font-size: 1.25rem;
-    margin-top: 1rem;
-    color: var(--text-main);
-    font-weight: 500;
-    letter-spacing: 0.5px;
-}
-
-.location-info {
-    margin-top: 2rem;
-    font-size: 0.875rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    padding-top: 1rem;
-    border-top: 1px solid var(--glass-border);
-}
-
-/* Loading State */
+/* Loader - Sleek Minimalist */
 .loader {
-    border: 4px solid var(--glass-highlight);
-    border-top: 4px solid #ffffff;
+    border: 4px solid rgba(0, 0, 0, 0.05);
+    border-top: 4px solid #000;
     border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    animation: spin 1s linear infinite;
+    width: 64px;
+    height: 64px;
+    animation: spin 0.8s cubic-bezier(0.6, 0.2, 0.4, 0.8) infinite;
     margin: 2rem auto;
 }
 
@@ -196,16 +158,14 @@
     }
 }
 
-.status-error h2,
-.status-loading h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-}
-
 /* Responsive */
-@media (max-width: 480px) {
+@media (max-width: 600px) {
     .recommendation-text {
-        font-size: 6rem;
+        font-size: 10rem;
+    }
+
+    .status-question h2 {
+        font-size: 2.5rem;
+        padding: 0 1rem;
     }
 }
