@@ -1,0 +1,76 @@
+@keyframes aurora {
+  0% {
+    background-position: 50% 50%, 50% 50%;
+  }
+
+  50% {
+    background-position: 350% 50%, 350% 50%;
+  }
+
+  100% {
+    background-position: 50% 50%, 50% 50%;
+  }
+}
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  --color-bg-1: #0f2027;
+  --color-bg-2: #203a43;
+  --color-bg-3: #2c5364;
+  --color-accent: #00d2ff;
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-highlight: rgba(255, 255, 255, 0.05);
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.7);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text-main);
+  background: radial-gradient(circle at 50% 50%, #4facfe 0%, #00f2fe 100%),
+    radial-gradient(circle at 0% 0%, #43e97b 0%, #38f9d7 100%);
+  background-size: 200% 200%;
+  /* More complex aurora-like dark gradient */
+  background:
+    radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+    radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
+  background-color: #1a1a2e;
+  /* Fallback/base */
+
+  /* Applying the animated gradient overlay */
+  position: relative;
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(79, 172, 254, 0.4), transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(0, 242, 254, 0.3), transparent 40%),
+    radial-gradient(circle at 20% 80%, rgba(67, 233, 123, 0.3), transparent 40%);
+  background-size: 100% 100%;
+  animation: aurora 20s ease infinite;
+  z-index: -1;
+  filter: blur(60px);
+}
+
+.app-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
